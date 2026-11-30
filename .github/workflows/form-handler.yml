@@ -43,17 +43,20 @@ jobs:
 
       - name: Extract form data
         id: extract-data
+        env:
+          ISSUE_TITLE_TEXT: ${{ github.event.issue.title }}
+          ISSUE_BODY_TEXT: ${{ github.event.issue.body }}
         run: |
-          echo "ISSUE_TITLE=${{ github.event.issue.title }}" >> $GITHUB_ENV
+          echo "ISSUE_TITLE=$ISSUE_TITLE_TEXT" >> $GITHUB_ENV
           echo "ISSUE_BODY<<EOF" >> $GITHUB_ENV
-          echo "${{ github.event.issue.body }}" >> $GITHUB_ENV
+          echo "$ISSUE_BODY_TEXT" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
           echo "ISSUE_NUMBER=${{ github.event.issue.number }}" >> $GITHUB_ENV
           
           # Determine form type from issue title
-          if [[ "${{ github.event.issue.title }}" == *"Contact Form"* ]]; then
+          if [[ "$ISSUE_TITLE_TEXT" == *"Contact Form"* ]]; then
             echo "FORM_TYPE=contact" >> $GITHUB_ENV
-          elif [[ "${{ github.event.issue.title }}" == *"Newsletter Form"* ]]; then
+          elif [[ "$ISSUE_TITLE_TEXT" == *"Newsletter Form"* ]]; then
             echo "FORM_TYPE=newsletter" >> $GITHUB_ENV
           else
             echo "FORM_TYPE=unknown" >> $GITHUB_ENV
